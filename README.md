@@ -15,7 +15,7 @@ The Middle Control Companion plugin remotely controls the Middle Control softwar
 - Live View and Multi View windows
 - Custom commands (SDK)
 - Feedbacks: selected camera, recording, camera and APC-R connection, active preset, autofocus, digital zoom, ND filter, automations, battery level, power source
-- Variables for camera, gimbal, battery and automation state
+- Variables for camera, gimbal, battery, recording time left and automation state
 - Monitor all cameras: per-camera variables and feedbacks
 - Ready-made Streamdeck+ encoder, focus and battery status button presets
 - Automatic discovery of Middle Control on the network, with manual IP as a fallback
@@ -25,6 +25,11 @@ The Middle Control Companion plugin remotely controls the Middle Control softwar
 Needs Node 22 and Yarn 4 (`corepack enable`, then `yarn install`). `yarn test` runs the unit tests, `yarn format` formats, `yarn package` builds the module the way the Bitfocus store does. Load the folder as a developer module in Companion to test against a running Middle Control instance.
 
 ## Changes
+
+### Unreleased
+
+- Adds a Recording time left variable, in minutes, also per camera (cam3_remaining) (Middle Control 5.0 or later)
+- Adds Lock to the ATEM Link action: like On, and the ATEM's values are applied to every camera now, then every 5 seconds (Middle Control 5.0 or later)
 
 ### v4.0.2
 

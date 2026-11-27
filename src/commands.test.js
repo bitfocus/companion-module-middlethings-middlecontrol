@@ -188,9 +188,12 @@ test('presetTransition: bare without a camera (legacy-safe), @C with one', () =>
 })
 
 // --- atemLink / ccuSet ---
-test('atemLink: on/off tokens', () => {
+test('atemLink: off / on / lock tokens', () => {
 	assert.equal(atemLink('on'), 'ATEMLINK_ON')
 	assert.equal(atemLink('off'), 'ATEMLINK_OFF')
+	assert.equal(atemLink('lock'), 'ATEMLINK_LOCK')
+	assert.equal(atemLink(true), 'ATEMLINK_ON')
+	assert.equal(atemLink(undefined), 'ATEMLINK_OFF')
 })
 test('ccuSet: hue and luma mix are rounded, clamped and camera-targetable', () => {
 	assert.equal(ccuSet('hue', '30', ''), 'aHUE30')

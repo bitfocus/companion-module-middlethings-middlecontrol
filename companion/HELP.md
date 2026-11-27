@@ -25,7 +25,7 @@ Check exact compatibility : https://www.middlethings.co/compatibility/
 **Windows:** open / close the Live View window of the selected camera, and the Multi View window (Middle Control Pro).
 **ND filter:** step it with the ND increase / decrease camera actions, or set it directly with _Set ND Filter_ — clear, 1/4 … 1/1024, or a custom denominator for Sony variable ND; the current filter is reported in the ND Filter variable and the _ND filter status_ feedback.
 **Automations:** control the app's automations from one action — pick the type (Camera Shake, Zoom Loop, Presets Sequence), then Start/Stop or set a parameter (speed, amplitude, durations, or the active sequence bank). The options shown adapt to the type you choose. Leave Camera ID empty to target the currently selected camera, or set one to target a specific camera.
-**Colour & link (Middle Control 4.1+):** Hue and Sharpness steps, exact Hue / Luma Mix values (Set CCU Value), and an ATEM Link on/off switch.
+**Colour & link (Middle Control 4.1+):** Hue and Sharpness steps, exact Hue / Luma Mix values (Set CCU Value), and ATEM Link Off / On / Lock (Lock needs Middle Control 5.0 or later).
 **Camera extras:** menu navigation, MultiSelector, and Custom C1–C6 buttons.
 **Custom commands (SDK):** send any raw command/value (e.g. set ISO or WB to a specific value). See https://www.middlethings.co/api
 
@@ -34,6 +34,8 @@ Check exact compatibility : https://www.middlethings.co/compatibility/
 Boolean **feedbacks** let buttons reflect live state: recording tally, camera connection, APC-R connection, active preset, Auto Focus, Digital Zoom, ND filter (clear / any / a given density), automations running (Camera Shake / Zoom Loop / Presets Sequence), battery level (at or below a percentage) and power source (battery or mains; these two need Middle Control 4.1 or later). Several feedbacks accept an optional Camera ID so you can monitor multiple cameras at a glance. With **Monitor all cameras** on (Middle Control 4.1+), the autofocus, digital zoom, active preset, ND filter and automation feedbacks also accept a Camera ID, and every camera gets its own variables (`cam3_rec`, `cam3_af`, `cam3_iso`, …).
 
 **Variables** expose live values (selected camera, pan/tilt & zoom speed, preset transition duration and easing, WB, tint, gain, iris, shutter, contrast, saturation, levels, gimbal pan/tilt/roll/zoom, battery level and power source (Middle Control 4.1 or later), recording status, lists of connected/recording cameras, automation running states and the active sequence bank, …). They show `-` until the module is connected and receiving data.
+
+**Recording time left** (Middle Control 5.0 or later): the time left on the camera's card, in whole minutes rounded down (`0` = under a minute), the same figure as the app's Recording card. It is in the `aREM_var` variable for the selected camera and, with **Monitor all cameras** on, in `cam3_remaining` for camera 3 and so on. It shows `-` when the camera reports none: cameras that do not publish it (PTZ and VISCA cameras, for example), a Nikon outside a take, or a Blackmagic, Canon XF / Cinema EOS or Z CAM that has not answered yet.
 
 ### Streamdeck+ encoders
 

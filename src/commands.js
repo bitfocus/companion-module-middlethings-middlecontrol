@@ -192,10 +192,12 @@ export function recallMask(flags) {
 	return list.length > 0 ? `MASK:${list.join(',')}` : null
 }
 
-// ATEMLINK_ON / ATEMLINK_OFF — the ATEM Link switch, as on the camera screen. (atem_link action)
-// Middle Control 4.1+ (older versions ignore it); the app refuses ON without a Pro licence.
-export function atemLink(on) {
-	return on === 'on' || on === true ? 'ATEMLINK_ON' : 'ATEMLINK_OFF'
+// ATEMLINK_OFF / ATEMLINK_ON / ATEMLINK_LOCK — ATEM Link's mode, as on the Camera page. (atem_link action)
+// Off and On: Middle Control 4.1+; Lock: 5.0+ (older versions ignore it). The app refuses On and Lock without a Pro
+// licence.
+export function atemLink(mode) {
+	if (mode === 'lock') return 'ATEMLINK_LOCK'
+	return mode === 'on' || mode === true ? 'ATEMLINK_ON' : 'ATEMLINK_OFF'
 }
 
 // aHUE<-180..180> / aLUMAMIX<0..100>[@C<id>] — absolute hue (degrees) and luma mix (%). (ccu_set action)

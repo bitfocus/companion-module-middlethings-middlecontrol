@@ -98,6 +98,7 @@ const NUMERIC_TOKENS = [
 	'aZOOM',
 	'aSLIDER',
 	'aBAT', // battery % of the camera (Middle Control 4.1+); '-' when the body publishes none
+	'aREM', // recording time left on the camera's card, whole minutes rounded down (Middle Control 5.0+); '-' when unknown
 ]
 const TOKEN_SPECS = [
 	{ key: 'REC_LIST', prefix: 'REC_LIST[', type: 'list' },
@@ -241,6 +242,7 @@ export function toVars(p) {
 		aBAT_var: dash(p.aBAT),
 		aPWR_var: powerText(p.aPWR),
 		BAT_var: batteryText(p.aBAT, p.aPWR),
+		aREM_var: dash(p.aREM),
 		aPAN_var: dash(p.aPAN),
 		aTILT_var: dash(p.aTILT),
 		aROLL_var: dash(p.aROLL),
@@ -278,6 +280,7 @@ export const CAM_VAR_FIELDS = [
 	{ suffix: 'focus', key: 'aF', label: 'Focus' },
 	{ suffix: 'bat', key: 'aBAT', label: 'Battery (%)' },
 	{ suffix: 'power', key: 'aPWR', label: 'Power source (Battery / AC)' },
+	{ suffix: 'remaining', key: 'aREM', label: 'Recording time left (minutes)' },
 ]
 
 export function toCamVars(cam, p) {

@@ -558,15 +558,15 @@ export function getActionDefinitions(self) {
 			},
 		},
 
-		// ATEM Link on/off (Middle Control 4.1+; the app refuses ON without a Pro licence).
+		// ATEM Link Off / On (Middle Control 4.1+) and Lock (5.0+); the app refuses On and Lock without a Pro licence.
 		atem_link: {
-			name: 'ATEM Link On/Off',
+			name: 'ATEM Link Off / On / Lock',
 			options: [
 				{
 					type: 'static-text',
 					id: 'Textlabel',
 					label:
-						'Switches the ATEM Link in Middle Control on or off, like the switch on the camera screen. Needs Middle Control 4.1 or later; turning it on requires a Pro licence.',
+						"Sets ATEM Link in Middle Control, like the Camera page. Off: the ATEM does not control the cameras. On: the ATEM controls the cameras and changes made in Middle Control go to the ATEM (before Middle Control 5.0, On also re-applies the ATEM's values every 5 seconds). Lock: like On, and the ATEM's values are applied to every camera now, then every 5 seconds. Needs Middle Control 4.1 or later, and 5.0 or later for Lock; On and Lock need a Pro licence.",
 					width: 12,
 				},
 				{
@@ -575,8 +575,9 @@ export function getActionDefinitions(self) {
 					label: 'ATEM Link',
 					default: 'on',
 					choices: [
-						{ id: 'on', label: 'On' },
 						{ id: 'off', label: 'Off' },
+						{ id: 'on', label: 'On' },
+						{ id: 'lock', label: 'Lock (Middle Control 5.0+)' },
 					],
 				},
 			],

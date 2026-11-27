@@ -90,6 +90,10 @@ const variables = [
 		variableId: 'BAT_var',
 	},
 	{
+		name: 'Recording time left (minutes, - when the camera reports none)',
+		variableId: 'aREM_var',
+	},
+	{
 		name: 'Gimbal Absolute Pan Value',
 		variableId: 'aPAN_var',
 	},
