@@ -43,7 +43,7 @@ Boolean **feedbacks** let buttons reflect live state: recording tally, camera co
 
 This module ships ready-made rotary-encoder presets in the **"Encoders (Streamdeck+)"** preset category — Focus, Iris, ISO/Gain, White Balance, Shutter, Tint, Contrast, Saturation, Black Level, Pan/Tilt Speed and Zoom Speed. Rotate to step the value; press (where shown) toggles the matching Auto mode.
 
-The **"Status (buttons)"** category holds a ready-made Battery button for the selected camera (Middle Control 4.1 or later): it shows the battery text, turns green on mains power and orange at or below 20 %.
+The **"Status (buttons)"** category holds ready-made status buttons for the selected camera. _Battery_ (Middle Control 4.1 or later) shows the battery text, turns green on mains power and orange at or below 20 %. _Gimbal Sleep / Wake_ (Middle Control 4.2.2 or later) shows Asleep or Awake and turns blue while the APC-R gimbal sleeps. These buttons only show a state; to put the gimbal to sleep or wake it, add the _Send Gimbal Action_ with Turn Gimbal Off (Sleep) or Turn Gimbal On (Wake).
 
 The Focus encoder is velocity-sensitive with Middle Control 4.0.4 or later: slow detents move by the app's finest step, a quick twist ramps up like the app's own button held down. If you prefer a fixed amount per detent, build the encoder from the _Focus by a Fixed Step_ action instead (0.01 = the detent of earlier versions).
 

@@ -257,5 +257,20 @@ export function getPresetDefinitions() {
 		],
 	}
 
+	// Sleep state of the selected camera's APC-R gimbal (Middle Control 4.2.2 or later): the text shows "Asleep", "Awake"
+	// or "-" (no APC-R online, or no state yet), dark blue while asleep. It only shows the state: Middle Control has no
+	// toggle command, and sleep and wake stay on the Send Gimbal Action (Turn Gimbal Off / On).
+	const SLEEP_BLUE = combineRgb(40, 60, 160)
+	presets.status_gimbal_sleep = {
+		type: 'button',
+		category: STATUS_CAT,
+		name: 'Gimbal Sleep / Wake (selected camera) — shows Asleep or Awake, blue while asleep',
+		style: { text: 'GIMBAL\n$(middlecontrol:GIMBAL_SLEEP_var)', size: TEXT_SIZE, color: WHITE, bgcolor: BLACK },
+		steps: [{ down: [], up: [] }],
+		feedbacks: [
+			{ feedbackId: 'GimbalAsleep', options: { camera_id: '' }, style: { color: WHITE, bgcolor: SLEEP_BLUE } },
+		],
+	}
+
 	return presets
 }

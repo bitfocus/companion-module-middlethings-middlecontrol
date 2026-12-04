@@ -17,7 +17,7 @@ The Middle Control Companion plugin remotely controls the Middle Control softwar
 - Feedbacks: selected camera, recording, camera and APC-R connection, active preset, autofocus, digital zoom, ND filter, automations, battery level, power source, gimbal asleep
 - Variables for camera, gimbal position and sleep, battery, recording time left and automation state
 - Monitor all cameras: per-camera variables and feedbacks
-- Ready-made Streamdeck+ encoder, focus and battery status button presets
+- Ready-made Streamdeck+ encoder, focus, battery status and gimbal sleep status button presets
 - Automatic discovery of Middle Control on the network, with manual IP as a fallback
 
 ## Development
@@ -31,6 +31,7 @@ Needs Node 22 and Yarn 4 (`corepack enable`, then `yarn install`). `yarn test` r
 - Adds a Recording time left variable, in minutes, also per camera (cam3_remaining) (Middle Control 4.2.2 or later)
 - Adds Lock to the ATEM Link action: like On, and the ATEM's values are applied to every camera now, then every 5 seconds (Middle Control 5.0 or later)
 - Adds a Gimbal sleep variable (Asleep / Awake), also per camera (cam3_gimbal_sleep), and a Gimbal asleep feedback with the optional Camera ID (Middle Control 4.2.2 or later)
+- Adds a ready-made Gimbal Sleep / Wake status button in the "Status (buttons)" preset category
 
 ### v4.0.2
 
