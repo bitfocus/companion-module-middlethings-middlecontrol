@@ -35,7 +35,7 @@ Boolean **feedbacks** let buttons reflect live state: recording tally, camera co
 
 **Variables** expose live values (selected camera, pan/tilt & zoom speed, preset transition duration and easing, WB, tint, gain, iris, shutter, contrast, saturation, levels, gimbal pan/tilt/roll/zoom, battery level and power source (Middle Control 4.1 or later), recording status, lists of connected/recording cameras, automation running states and the active sequence bank, …). They show `-` until the module is connected and receiving data.
 
-**Recording time left** (Middle Control 5.0 or later): the time left on the camera's card, in whole minutes rounded down (`0` = under a minute), the same figure as the app's Recording card. It is in the `aREM_var` variable for the selected camera and, with **Monitor all cameras** on, in `cam3_remaining` for camera 3 and so on. It shows `-` when the camera reports none: cameras that do not publish it (PTZ and VISCA cameras, for example), a Nikon outside a take, or a Blackmagic, Canon XF / Cinema EOS or Z CAM that has not answered yet.
+**Recording time left** (Middle Control 4.2.2 or later): the time left on the camera's card, in whole minutes rounded down (`0` = under a minute), the same figure as the app's Recording card. It is in the `aREM_var` variable for the selected camera and, with **Monitor all cameras** on, in `cam3_remaining` for camera 3 and so on. It shows `-` when the camera reports none: cameras that do not publish it (PTZ and VISCA cameras, for example), a Nikon outside a take, or a Blackmagic, Canon XF / Cinema EOS or Z CAM that has not answered yet.
 
 ### Streamdeck+ encoders
 

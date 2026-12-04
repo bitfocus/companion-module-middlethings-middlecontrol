@@ -28,7 +28,7 @@ Needs Node 22 and Yarn 4 (`corepack enable`, then `yarn install`). `yarn test` r
 
 ### Unreleased
 
-- Adds a Recording time left variable, in minutes, also per camera (cam3_remaining) (Middle Control 5.0 or later)
+- Adds a Recording time left variable, in minutes, also per camera (cam3_remaining) (Middle Control 4.2.2 or later)
 - Adds Lock to the ATEM Link action: like On, and the ATEM's values are applied to every camera now, then every 5 seconds (Middle Control 5.0 or later)
 
 ### v4.0.2

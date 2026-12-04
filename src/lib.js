@@ -98,7 +98,7 @@ const NUMERIC_TOKENS = [
 	'aZOOM',
 	'aSLIDER',
 	'aBAT', // battery % of the camera (Middle Control 4.1+); '-' when the body publishes none
-	'aREM', // recording time left on the camera's card, whole minutes rounded down (Middle Control 5.0+); '-' when unknown
+	'aREM', // recording time left on the camera's card, whole minutes rounded down (Middle Control 4.2.2+); '-' when unknown
 ]
 const TOKEN_SPECS = [
 	{ key: 'REC_LIST', prefix: 'REC_LIST[', type: 'list' },
