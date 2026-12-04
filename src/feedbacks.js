@@ -370,6 +370,23 @@ export function getFeedbackDefinitions(self) {
 			},
 		},
 
+		// Sleep state of the camera's APC-R gimbal, from the feed's `GIMBAL_SLEEP` token (Middle Control 4.2.2+). It is
+		// the state the gimbal itself reports, so a sleep or wake sent from anywhere shows. With several APC-Rs on one
+		// camera it is lit only when all of them sleep. No APC-R online, no state yet or an older app: never lit.
+		GimbalAsleep: {
+			type: 'boolean',
+			name: 'Gimbal asleep',
+			description: 'Change style while the APC-R gimbal of the camera is asleep (Middle Control 4.2.2 or later)',
+			defaultStyle: {
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(40, 60, 160), // dark blue = asleep
+			},
+			options: [CAMERA_OPT],
+			callback: function (feedback) {
+				return stateFor(feedback).GIMBAL_SLEEP === '1'
+			},
+		},
+
 		DigitalZoomStatus: {
 			type: 'boolean',
 			name: 'Digital zoom status',

@@ -116,6 +116,10 @@ const TOKEN_SPECS = [
 	{ key: 'SEL', prefix: 'SEL', type: 'str' },
 	{ key: 'aND', prefix: 'aND', type: 'nd' },
 	{ key: 'aPWR', prefix: 'aPWR', type: 'str' }, // power source: B battery, A mains (DC / USB-PD), - unknown (4.1+)
+	// Sleep state of the camera's APC-R gimbal (Middle Control 4.2.2+): 1 asleep (with several APC-Rs on one camera: all of
+	// them), 0 awake, - no APC-R online on the camera or no state yet. No other prefix starts with 'G', so no shorter
+	// prefix can claim the token.
+	{ key: 'GIMBAL_SLEEP', prefix: 'GIMBAL_SLEEP', type: 'str' },
 	...NUMERIC_TOKENS.map((k) => ({ key: k, prefix: k, type: 'num' })),
 ].sort((a, b) => b.prefix.length - a.prefix.length)
 
@@ -179,6 +183,13 @@ export function powerText(raw) {
 	if (raw === 'A') return 'AC'
 	return '-'
 }
+// Gimbal sleep token → text. '1' asleep, '0' awake; '-' (no APC-R online on the camera, or no state yet) and a missing
+// token (Middle Control older than 4.2.2) → '-'.
+export function gimbalSleepText(raw) {
+	if (raw === '1') return 'Asleep'
+	if (raw === '0') return 'Awake'
+	return '-'
+}
 // Battery + power source → one display text: '85 %', 'AC', '85 % (AC)' (a pack present while on mains), '-'.
 export function batteryText(pct, pwr) {
 	const hasPct = typeof pct === 'number'
@@ -213,6 +224,7 @@ export function toState(p) {
 		aWLEV: p.aWHITELEV,
 		BAT: p.aBAT, // number, '-' (none / unknown) or undefined (app older than 4.1)
 		PWR: p.aPWR, // 'B' | 'A' | '-' | undefined
+		GIMBAL_SLEEP: p.GIMBAL_SLEEP, // '1' asleep | '0' awake | '-' (no APC-R online, no state yet) | undefined (before 4.2.2)
 	}
 }
 
@@ -243,6 +255,7 @@ export function toVars(p) {
 		aPWR_var: powerText(p.aPWR),
 		BAT_var: batteryText(p.aBAT, p.aPWR),
 		aREM_var: dash(p.aREM),
+		GIMBAL_SLEEP_var: gimbalSleepText(p.GIMBAL_SLEEP),
 		aPAN_var: dash(p.aPAN),
 		aTILT_var: dash(p.aTILT),
 		aROLL_var: dash(p.aROLL),
@@ -281,6 +294,7 @@ export const CAM_VAR_FIELDS = [
 	{ suffix: 'bat', key: 'aBAT', label: 'Battery (%)' },
 	{ suffix: 'power', key: 'aPWR', label: 'Power source (Battery / AC)' },
 	{ suffix: 'remaining', key: 'aREM', label: 'Recording time left (minutes)' },
+	{ suffix: 'gimbal_sleep', key: 'GIMBAL_SLEEP', label: 'Gimbal sleep (Asleep / Awake)' },
 ]
 
 export function toCamVars(cam, p) {
@@ -288,6 +302,7 @@ export function toCamVars(cam, p) {
 	for (const f of CAM_VAR_FIELDS) {
 		if (f.key === 'aSHUT') out[`cam${cam}_${f.suffix}`] = shutterText(p.aSHUT)
 		else if (f.key === 'aPWR') out[`cam${cam}_${f.suffix}`] = powerText(p.aPWR)
+		else if (f.key === 'GIMBAL_SLEEP') out[`cam${cam}_${f.suffix}`] = gimbalSleepText(p.GIMBAL_SLEEP)
 		else out[`cam${cam}_${f.suffix}`] = dash(p[f.key])
 	}
 	return out

@@ -94,6 +94,10 @@ const variables = [
 		variableId: 'aREM_var',
 	},
 	{
+		name: 'Gimbal sleep (Asleep / Awake, - when no APC-R is online)',
+		variableId: 'GIMBAL_SLEEP_var',
+	},
+	{
 		name: 'Gimbal Absolute Pan Value',
 		variableId: 'aPAN_var',
 	},

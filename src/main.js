@@ -32,6 +32,7 @@ const FEEDBACK_IDS = [
 	'PresetsSequenceRunning',
 	'BatteryLevel',
 	'PowerSource',
+	'GimbalAsleep',
 ]
 
 // "Monitor all cameras": a camera not heard from for this long is treated as gone (its variables are
@@ -316,6 +317,7 @@ class instance extends InstanceBase {
 			st.PRESETSEQ_RUN,
 			st.BAT,
 			st.PWR,
+			st.GIMBAL_SLEEP,
 		])
 		const sig = JSON.stringify([
 			m.CAM,
@@ -329,6 +331,7 @@ class instance extends InstanceBase {
 			m.PRESETSEQ_RUN,
 			m.BAT,
 			m.PWR,
+			m.GIMBAL_SLEEP,
 			m.REC_LIST,
 			m.CAM_CON_LIST,
 			m.APCR_CON_LIST,
